@@ -85,6 +85,17 @@ export const submitContact = (data) => rawApi.post('/contact', data);
 // returns only the application number, never the stored record.
 export const submitLoanApplication = (data) => rawApi.post('/loan-application', data).then(r => r.data);
 
+// Campaign landing-page lead (multipart: form fields + four documents). The
+// server returns only { leadId }. `onProgress` receives 0-100 as the upload
+// proceeds; the timeout allows for four 5 MB files on a slow mobile network.
+export const submitLandingLead = (formData, onProgress) =>
+    rawApi.post('/landing-leads', formData, {
+        timeout: 180000,
+        onUploadProgress: (e) => {
+            if (onProgress && e.total) onProgress(Math.min(100, Math.round((e.loaded / e.total) * 100)));
+        },
+    }).then(r => r.data);
+
 export default api;
 
 // ── Blogs ──────────────────────────────────────────────────────────────────────

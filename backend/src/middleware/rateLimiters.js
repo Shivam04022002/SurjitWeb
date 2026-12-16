@@ -77,6 +77,22 @@ const loanApplicationLimiter = rateLimit({
     }
 });
 
+// ── Public campaign landing-page lead (per IP) ───────────────────────────────
+// Same reasoning as loan applications: an unauthenticated write with four
+// document uploads. Its own budget, so campaign traffic
+// and the main loan form never exhaust each other.
+const landingLeadLimiter = rateLimit({
+    windowMs: env.LANDING_LEAD_RATE_LIMIT_WINDOW_MS,
+    max: env.LANDING_LEAD_RATE_LIMIT_MAX,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+        success: false,
+        message: 'You have submitted several applications recently. Please try again later.',
+        errors: []
+    }
+});
+
 // Status lookups are cheap but enumerable, so they get their own, looser cap.
 const loanStatusLimiter = rateLimit({
     windowMs: env.LOAN_STATUS_RATE_LIMIT_WINDOW_MS,
@@ -169,6 +185,7 @@ module.exports = {
     emailTestLimiter,
     linkedinPublishLimiter,
     loanApplicationLimiter,
+    landingLeadLimiter,
     loanStatusLimiter,
     resetLoginLimiter,
     loginKey

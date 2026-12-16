@@ -13,5 +13,8 @@ src/uploads/*
 src/uploads/**/*
 !src/uploads/**/.gitkeep
 
+# Encrypted landing-page lead documents (identity documents) — never committed
+private-uploads/
+
 # City databases (DB-IP, GeoLite2) are licensed downloads, never committed
 *.mmdb

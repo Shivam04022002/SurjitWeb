@@ -8,6 +8,7 @@ import DashboardLayout from '../layouts/DashboardLayout'
 import CompanyInfoPage from '../pages/about/CompanyInfoPage'
 import DirectorsPage from '../pages/about/DirectorsPage'
 import LoanApplicationsPage from '../pages/loanApplications/LoanApplicationsPage'
+import LandingLeadsPage from '../pages/landingLeads/LandingLeadsPage'
 import AnalyticsPage from '../pages/analytics/AnalyticsPage'
 import CityTrafficPage from '../pages/analytics/CityTrafficPage'
 import LeadershipPage from '../pages/about/LeadershipPage'
@@ -91,6 +92,7 @@ const AppRoutes = () => {
         <Route path="about/company" element={<RequirePagePermission page="company"><CompanyInfoPage /></RequirePagePermission>} />
         <Route path="about/directors" element={<RequirePagePermission page="directors"><DirectorsPage /></RequirePagePermission>} />
         <Route path="loan-applications" element={<RequirePagePermission page="loanApplications"><LoanApplicationsPage /></RequirePagePermission>} />
+        <Route path="landing-leads" element={<RequirePagePermission page="landingLeads"><LandingLeadsPage /></RequirePagePermission>} />
         <Route path="analytics" element={<RequirePagePermission page="analytics"><AnalyticsPage /></RequirePagePermission>} />
         <Route path="analytics/cities" element={<RequirePagePermission page="analytics"><CityTrafficPage /></RequirePagePermission>} />
         <Route path="about/leadership" element={<RequirePagePermission page="leadership"><LeadershipPage /></RequirePagePermission>} />

@@ -40,6 +40,10 @@ const env = {
     LOAN_RATE_LIMIT_MAX: parseInt(process.env.LOAN_RATE_LIMIT_MAX || '10', 10),
     LOAN_STATUS_RATE_LIMIT_WINDOW_MS: parseInt(process.env.LOAN_STATUS_RATE_LIMIT_WINDOW_MS || '900000', 10), // 15 min
     LOAN_STATUS_RATE_LIMIT_MAX: parseInt(process.env.LOAN_STATUS_RATE_LIMIT_MAX || '30', 10),
+    // Campaign landing-page leads: an unauthenticated write carrying four
+    // identity/business documents, so it is capped per IP like loan applications.
+    LANDING_LEAD_RATE_LIMIT_WINDOW_MS: parseInt(process.env.LANDING_LEAD_RATE_LIMIT_WINDOW_MS || '3600000', 10), // 1 hour
+    LANDING_LEAD_RATE_LIMIT_MAX: parseInt(process.env.LANDING_LEAD_RATE_LIMIT_MAX || '10', 10),
     REVIEW_RATE_LIMIT_WINDOW_MS: parseInt(process.env.REVIEW_RATE_LIMIT_WINDOW_MS || '3600000', 10), // 1 hour
     REVIEW_RATE_LIMIT_MAX: parseInt(process.env.REVIEW_RATE_LIMIT_MAX || '5', 10),
 
@@ -134,6 +138,16 @@ const env = {
     // JWT_ACCESS_SECRET, so rotating that secret without setting this one
     // means stored integration keys must be re-entered.
     SETTINGS_ENCRYPTION_KEY: process.env.SETTINGS_ENCRYPTION_KEY || '',
+
+    // Landing-page lead documents (Aadhaar, PAN, shop photo, Udyam/GST) are
+    // encrypted by the server and kept in PRIVATE storage only — never in the
+    // public uploads bucket or the statically served src/uploads folder.
+    //   LANDING_LEADS_S3_BUCKET  a dedicated private bucket (Block Public Access
+    //                            on); used when set together with AWS keys.
+    //   PRIVATE_UPLOADS_DIR      otherwise, a server directory that nothing
+    //                            serves (default: backend/private-uploads).
+    LANDING_LEADS_S3_BUCKET: process.env.LANDING_LEADS_S3_BUCKET || '',
+    PRIVATE_UPLOADS_DIR: process.env.PRIVATE_UPLOADS_DIR || '',
 
     SUPER_ADMIN_EMAIL:process.env.SUPER_ADMIN_EMAIL || 'admin@surjitfinance.com',
     SUPER_ADMIN_PASSWORD: process.env.SUPER_ADMIN_PASSWORD || 'Admin@123'

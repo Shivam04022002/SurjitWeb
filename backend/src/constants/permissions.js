@@ -54,6 +54,12 @@ const PAGES = [
 
     // ── Operations ────────────────────────────────────────────────────────────
     { key: 'loanApplications', label: 'Loan Applications', module: 'Operations', path: '/loan-applications' },
+    // Campaign landing-page leads. Holds Aadhaar/PAN documents, so the two
+    // levels mean different things here: `view` sees the lead and the shop
+    // photo; `edit` may also open the identity documents (and reveal numbers
+    // on historical leads that have them), change status and remarks, and
+    // export CSV.
+    { key: 'landingLeads', label: 'Landing Page Leads', module: 'Operations', path: '/landing-leads' },
     { key: 'analytics', label: 'Website Analytics', module: 'Operations', path: '/analytics' },
     // API only, deliberately: enquiries from the website's contact form are
     // read through GET /api/contact, and the CMS has no page for them. `path`

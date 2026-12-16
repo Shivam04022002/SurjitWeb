@@ -41,7 +41,10 @@ const SYSTEM_ROLES = [
             ...everyPageAt(LEVELS.EDIT),
             users: LEVELS.NONE,
             roles: LEVELS.NONE,
-            integrations: LEVELS.NONE
+            integrations: LEVELS.NONE,
+            // Identity documents: granted deliberately on the Roles page,
+            // never inherited from "every page".
+            landingLeads: LEVELS.NONE
         }
     },
     {
@@ -53,7 +56,8 @@ const SYSTEM_ROLES = [
             users: LEVELS.NONE,
             roles: LEVELS.NONE,
             integrations: LEVELS.NONE,
-            geminiBlogs: LEVELS.NONE
+            geminiBlogs: LEVELS.NONE,
+            landingLeads: LEVELS.NONE
         }
     }
 ];

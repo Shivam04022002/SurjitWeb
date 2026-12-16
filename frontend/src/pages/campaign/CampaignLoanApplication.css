@@ -1,0 +1,798 @@
+/* Campaign landing page — /campaign/loan-application
+   Standalone layout (no site navbar/footer). Brand: Surjit orange #FFAC1C on
+   neutral greys, using the site's design tokens from index.css.
+   Text on orange is always dark: white on #FFAC1C does not meet contrast. */
+
+.lp-page {
+    --lp-orange: var(--primary-500, #FFAC1C);
+    --lp-orange-dark: var(--primary-700, #cc8816);
+    --lp-ink: var(--gray-900, #111827);
+    --lp-muted: var(--gray-600, #4b5563);
+    --lp-line: var(--gray-300, #d1d5db);
+    --lp-error: #b42318;
+    --lp-ok: #067647;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+        linear-gradient(180deg, var(--primary-100, #fff5e6) 0, var(--primary-50, #fffbf5) 320px, var(--gray-50, #f9fafb) 640px);
+    color: var(--lp-ink);
+    font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+}
+
+.lp-header {
+    background: #fff;
+    border-bottom: 1px solid var(--gray-200, #e5e7eb);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+}
+
+.lp-logo {
+    height: 40px;
+    width: auto;
+    display: block;
+}
+
+.lp-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 40px 24px 56px;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    gap: 40px;
+    align-items: start;
+}
+
+/* ── Intro ─────────────────────────────────────────────────────────────── */
+
+.lp-intro {
+    position: sticky;
+    top: 24px;
+    padding-top: 8px;
+}
+
+.lp-intro h1 {
+    font-family: var(--font-display, 'Outfit', system-ui, sans-serif);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.15;
+    font-weight: 700;
+    margin: 0 0 14px;
+    letter-spacing: -0.01em;
+}
+
+.lp-lead {
+    color: var(--lp-muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 24px;
+}
+
+.lp-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+}
+
+.lp-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.45;
+    font-weight: 500;
+}
+
+.lp-points svg {
+    flex-shrink: 0;
+    color: var(--lp-orange-dark);
+    background: #fff;
+    border: 1px solid var(--primary-200, #ffe8c7);
+    border-radius: 10px;
+    padding: 6px;
+    width: 34px;
+    height: 34px;
+    box-sizing: border-box;
+}
+
+/* ── Card & steps ──────────────────────────────────────────────────────── */
+
+.lp-card {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid var(--gray-200, #e5e7eb);
+    box-shadow: 0 12px 32px -12px rgba(17, 24, 39, 0.18);
+    padding: 28px;
+    scroll-margin-top: 16px;
+}
+
+.lp-steps {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    border-bottom: 1px solid var(--gray-200, #e5e7eb);
+    counter-reset: none;
+}
+
+.lp-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+}
+
+.lp-step-dot {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    background: var(--gray-100, #f3f4f6);
+    color: var(--lp-muted);
+    border: 2px solid var(--gray-200, #e5e7eb);
+}
+
+.lp-step.current .lp-step-dot {
+    background: var(--lp-orange);
+    border-color: var(--lp-orange);
+    color: var(--lp-ink);
+}
+
+.lp-step.done .lp-step-dot {
+    background: #ecfdf3;
+    border-color: #abefc6;
+    color: var(--lp-ok);
+}
+
+.lp-step-text {
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--lp-muted);
+}
+
+.lp-step.current .lp-step-text,
+.lp-step.done .lp-step-text {
+    color: var(--lp-ink);
+}
+
+.lp-step-text small {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--gray-500, #6b7280);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* ── Fields ────────────────────────────────────────────────────────────── */
+
+.lp-fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+.lp-legend {
+    font-family: var(--font-display, 'Outfit', system-ui, sans-serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    padding: 0;
+}
+
+.lp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
+}
+
+.lp-span {
+    grid-column: 1 / -1;
+}
+
+.lp-field,
+.lp-file {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.lp-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--gray-800, #1f2937);
+}
+
+.lp-req {
+    color: var(--lp-error);
+}
+
+.lp-field input[type='text'],
+.lp-field input[type='tel'],
+.lp-field select {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--lp-line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--lp-ink);
+    font-size: 16px; /* 16px stops iOS zooming into the field */
+    font-family: inherit;
+    box-sizing: border-box;
+    transition: border-color var(--transition-fast, 0.15s ease), box-shadow var(--transition-fast, 0.15s ease);
+}
+
+.lp-field select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234b5563' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 38px;
+}
+
+.lp-field input:focus,
+.lp-field select:focus {
+    outline: none;
+    border-color: var(--lp-orange-dark);
+    box-shadow: 0 0 0 3px rgba(255, 172, 28, 0.35);
+}
+
+.lp-field.has-error input,
+.lp-field.has-error select,
+.lp-field.has-error .lp-prefix {
+    border-color: var(--lp-error);
+}
+
+.lp-prefix {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--lp-line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.lp-prefix:focus-within {
+    border-color: var(--lp-orange-dark);
+    box-shadow: 0 0 0 3px rgba(255, 172, 28, 0.35);
+}
+
+.lp-prefix > span {
+    display: grid;
+    place-items: center;
+    padding: 0 12px;
+    background: var(--gray-50, #f9fafb);
+    color: var(--lp-muted);
+    font-weight: 600;
+    border-right: 1px solid var(--lp-line);
+}
+
+.lp-field .lp-prefix input {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.lp-hint {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--gray-500, #6b7280);
+}
+
+.lp-error {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--lp-error);
+}
+
+/* ── File upload ───────────────────────────────────────────────────────── */
+
+.lp-drop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 96px;
+    padding: 14px;
+    border: 1.5px dashed var(--gray-400, #9ca3af);
+    border-radius: 10px;
+    background: var(--gray-50, #f9fafb);
+    color: var(--lp-muted);
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+    transition: border-color var(--transition-fast, 0.15s ease), background var(--transition-fast, 0.15s ease);
+}
+
+.lp-drop:hover:not(:disabled),
+.lp-drop:focus-visible {
+    border-color: var(--lp-orange-dark);
+    background: var(--primary-50, #fffbf5);
+    outline: none;
+}
+
+.lp-drop svg {
+    color: var(--lp-orange-dark);
+}
+
+.lp-drop-title {
+    font-weight: 600;
+    color: var(--lp-ink);
+}
+
+.lp-drop-sub {
+    font-size: 0.78rem;
+}
+
+.lp-file.has-error .lp-drop,
+.lp-file.has-error .lp-file-card {
+    border-color: var(--lp-error);
+}
+
+.lp-file-card {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-areas: 'thumb meta' 'actions actions';
+    gap: 10px 12px;
+    align-items: center;
+    min-height: 96px;
+    padding: 12px;
+    border: 1px solid var(--lp-line);
+    border-radius: 10px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.lp-file-thumb {
+    grid-area: thumb;
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: var(--primary-100, #fff5e6);
+    color: var(--lp-orange-dark);
+}
+
+.lp-file-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lp-file-meta {
+    grid-area: meta;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.lp-file-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lp-file-size {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+    color: var(--lp-ok);
+}
+
+.lp-file-progress,
+.lp-upload-bar {
+    display: block;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--gray-200, #e5e7eb);
+    overflow: hidden;
+}
+
+.lp-file-progress > span,
+.lp-upload-bar > span {
+    display: block;
+    height: 100%;
+    background: var(--lp-orange);
+    transition: width 0.2s ease;
+}
+
+.lp-file-actions {
+    grid-area: actions;
+    display: flex;
+    gap: 8px;
+}
+
+.lp-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid var(--lp-line);
+    background: #fff;
+    color: var(--gray-700, #374151);
+    font: 600 0.82rem/1 inherit;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.lp-icon-btn:hover:not(:disabled) {
+    border-color: var(--gray-500, #6b7280);
+}
+
+.lp-icon-btn.danger {
+    color: var(--lp-error);
+}
+
+.lp-icon-btn:focus-visible {
+    outline: 3px solid rgba(255, 172, 28, 0.6);
+    outline-offset: 1px;
+}
+
+/* ── Consent, progress, actions ────────────────────────────────────────── */
+
+.lp-consent {
+    margin-top: 22px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--gray-50, #f9fafb);
+    border: 1px solid var(--gray-200, #e5e7eb);
+}
+
+.lp-consent.has-error {
+    border-color: var(--lp-error);
+}
+
+.lp-consent label {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--gray-700, #374151);
+    cursor: pointer;
+}
+
+.lp-consent input {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--lp-orange-dark);
+}
+
+.lp-consent a,
+.lp-footer a {
+    color: var(--lp-orange-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.lp-consent .lp-error {
+    margin-top: 8px;
+    padding-left: 32px;
+}
+
+.lp-upload {
+    margin-top: 18px;
+    display: grid;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--gray-700, #374151);
+}
+
+.lp-actions {
+    margin-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.lp-actions.single {
+    justify-content: flex-end;
+}
+
+.lp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    padding: 0 26px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background var(--transition-fast, 0.15s ease), border-color var(--transition-fast, 0.15s ease);
+}
+
+.lp-btn.primary {
+    background: var(--lp-orange);
+    color: var(--lp-ink);
+}
+
+.lp-btn.primary:hover:not(:disabled) {
+    background: var(--primary-600, #e69a19);
+}
+
+.lp-btn.ghost {
+    background: #fff;
+    border-color: var(--lp-line);
+    color: var(--gray-800, #1f2937);
+}
+
+.lp-btn.ghost:hover:not(:disabled) {
+    border-color: var(--gray-500, #6b7280);
+}
+
+.lp-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.lp-btn:focus-visible {
+    outline: 3px solid rgba(255, 172, 28, 0.7);
+    outline-offset: 2px;
+}
+
+.lp-form-error {
+    margin-top: 16px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #fef3f2;
+    border: 1px solid #fecdca;
+    color: var(--lp-error);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.lp-form-error svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.lp-spin {
+    animation: lp-spin 0.9s linear infinite;
+}
+
+@keyframes lp-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ── Success ───────────────────────────────────────────────────────────── */
+
+/* Sized to its content (no flex-grow): the page is a full-height flex column,
+   and growing would stretch the card down to the bottom of the screen. */
+.lp-success {
+    width: calc(100% - 32px);
+    max-width: 560px;
+    box-sizing: border-box;
+    margin: clamp(24px, 8vh, 72px) auto;
+    padding: 40px 28px;
+    text-align: center;
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid var(--gray-200, #e5e7eb);
+    box-shadow: 0 12px 32px -12px rgba(17, 24, 39, 0.18);
+}
+
+.lp-success-icon {
+    color: var(--lp-ok);
+}
+
+.lp-success h1 {
+    font-family: var(--font-display, 'Outfit', system-ui, sans-serif);
+    font-size: 1.75rem;
+    margin: 14px 0 10px;
+}
+
+.lp-success p {
+    color: var(--lp-muted);
+    line-height: 1.6;
+    margin: 0 0 10px;
+}
+
+.lp-success-id {
+    font-size: 1.05rem;
+    color: var(--lp-ink) !important;
+}
+
+.lp-success-id strong {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.04em;
+    white-space: nowrap; /* never split the ID at its hyphens */
+}
+
+.lp-success-redirect {
+    font-size: 0.9rem;
+    margin-bottom: 22px !important;
+}
+
+/* ── Footer ────────────────────────────────────────────────────────────── */
+
+.lp-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 20px;
+    padding: 18px 24px;
+    border-top: 1px solid var(--gray-200, #e5e7eb);
+    background: #fff;
+    font-size: 0.82rem;
+    color: var(--gray-500, #6b7280);
+}
+
+.lp-footer-links {
+    display: flex;
+    gap: 18px;
+}
+
+/* ── Utilities ─────────────────────────────────────────────────────────── */
+
+.lp-visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Honeypot: off-screen rather than display:none, which some bots skip. */
+.lp-hp {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* ── Tablet ────────────────────────────────────────────────────────────── */
+
+@media (max-width: 960px) {
+    .lp-main {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 28px 20px 40px;
+        max-width: 720px;
+    }
+
+    .lp-intro {
+        position: static;
+        padding-top: 0;
+    }
+
+    .lp-points {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ── Mobile ────────────────────────────────────────────────────────────── */
+
+@media (max-width: 600px) {
+    .lp-header {
+        padding: 12px 16px;
+        justify-content: center;
+    }
+
+    .lp-logo {
+        height: 32px;
+    }
+
+    .lp-main {
+        padding: 20px 12px 32px;
+    }
+
+    .lp-intro h1 {
+        font-size: 1.6rem;
+    }
+
+    .lp-lead {
+        font-size: 0.98rem;
+        margin-bottom: 16px;
+    }
+
+    .lp-points {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        font-size: 0.92rem;
+    }
+
+    .lp-card {
+        padding: 20px 16px;
+        border-radius: 14px;
+    }
+
+    .lp-steps {
+        gap: 8px;
+    }
+
+    .lp-step {
+        gap: 8px;
+    }
+
+    .lp-step-dot {
+        width: 30px;
+        height: 30px;
+        font-size: 0.9rem;
+    }
+
+    .lp-step-text {
+        font-size: 0.85rem;
+    }
+
+    .lp-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .lp-actions {
+        flex-direction: column-reverse;
+    }
+
+    .lp-actions .lp-btn {
+        width: 100%;
+    }
+
+    .lp-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .lp-success {
+        padding: 32px 20px;
+    }
+
+    .lp-success h1 {
+        font-size: 1.5rem;
+    }
+
+    .lp-success .lp-btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lp-spin {
+        animation: none;
+    }
+
+    .lp-file-progress > span,
+    .lp-upload-bar > span {
+        transition: none;
+    }
+}

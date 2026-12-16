@@ -22,6 +22,8 @@ const advertisementRoutes = require('./advertisement.routes');
 const roleRoutes = require('./role.routes');
 const emailSettingsRoutes = require('./emailSettings.routes');
 const linkedinRoutes = require('./linkedin.routes');
+const landingLeadRoutes = require('./landingLead.routes');
+const adminLandingLeadRoutes = require('./adminLandingLead.routes');
 
 const router = express.Router();
 
@@ -48,5 +50,8 @@ router.use('/v1/advertisements', advertisementRoutes);
 router.use('/v1/roles', roleRoutes);
 router.use('/v1/email-settings', emailSettingsRoutes);
 router.use('/v1/linkedin', linkedinRoutes);
+// Campaign landing page: public submit only, and the separate admin surface.
+router.use('/landing-leads', landingLeadRoutes);
+router.use('/admin/landing-leads', adminLandingLeadRoutes);
 
 module.exports = router;
