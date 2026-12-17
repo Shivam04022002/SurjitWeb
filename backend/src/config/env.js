@@ -94,6 +94,8 @@ const env = {
     // Sends per application, counting the first. Only temporary Microsoft
     // failures are retried.
     LOAN_NOTIFICATION_MAX_ATTEMPTS: parseInt(process.env.LOAN_NOTIFICATION_MAX_ATTEMPTS || '3', 10),
+    // The same, for new landing-page lead emails.
+    LANDING_LEAD_NOTIFICATION_MAX_ATTEMPTS: parseInt(process.env.LANDING_LEAD_NOTIFICATION_MAX_ATTEMPTS || '3', 10),
     // Website analytics location: a local city database in MMDB format
     // (production: DB-IP City Lite; a MaxMind GeoLite2 City file also works).
     // Unset (or a missing file) simply means visits are recorded without a

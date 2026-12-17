@@ -15,6 +15,7 @@ const rules = require('../services/landingLeads/leadRules');
 const leadCrypto = require('../services/landingLeads/leadCrypto');
 const storage = require('../services/landingLeads/leadStorage');
 const { DOCUMENT_TYPES, BY_TYPE, KINDS, validateFiles } = require('../services/landingLeads/leadDocuments');
+const leadNotifications = require('../services/email/landingLeadNotification.service');
 
 const PAGE = 'landingLeads';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -128,6 +129,7 @@ const submitLead = asyncHandler(async (req, res) => {
     // Encrypt and store each document. If anything later fails, every file
     // stored for this attempt is removed again.
     const stored = [];
+    let lead = null;
     const documents = {};
     try {
         for (const def of DOCUMENT_TYPES) {
@@ -161,7 +163,6 @@ const submitLead = asyncHandler(async (req, res) => {
             source: sourceOf(body)
         };
 
-        let lead = null;
         for (let attempt = 0; attempt < 5 && !lead; attempt += 1) {
             try {
                 lead = await LandingPageLead.create({ ...record, leadId: newLeadId() });
@@ -172,7 +173,6 @@ const submitLead = asyncHandler(async (req, res) => {
         if (!lead) throw new Error('Could not allocate a unique lead ID');
 
         logger.info('Landing page lead received', { leadId: lead.leadId });
-        return sendSuccess(res, 'Your application has been submitted successfully.', { leadId: lead.leadId }, HTTP_STATUS.CREATED);
     } catch (err) {
         await Promise.all(stored.map((ref) => storage.remove(ref)));
         // Two copies of one submission raced; the other one won. Report it.
@@ -184,6 +184,12 @@ const submitLead = asyncHandler(async (req, res) => {
         logger.error('Landing page lead could not be saved', { error: err?.name || 'Error' });
         throw new AppError('We could not save your application. Please try again.', HTTP_STATUS.INTERNAL_SERVER_ERROR);
     }
+    // Only once the lead is saved, and outside the block above so nothing here
+    // can remove its documents. Queues the staff email and returns: it never
+    // throws, and the email is sent after this response, so a failed email can
+    // never turn a saved submission into a failure.
+    await leadNotifications.queueForLead(lead);
+    return sendSuccess(res, 'Your application has been submitted successfully.', { leadId: lead.leadId }, HTTP_STATUS.CREATED);
 });
 
 // ── Admin ────────────────────────────────────────────────────────────────────

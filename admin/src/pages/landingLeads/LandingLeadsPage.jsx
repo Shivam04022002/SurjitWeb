@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import {
   Box, Button, Card, CardContent, Chip, CircularProgress, Container, IconButton, InputAdornment,
   MenuItem, Stack, TextField, Tooltip, Typography
 } from '@mui/material'
 import { DataGrid } from '@mui/x-data-grid'
-import { Search, Visibility, FileDownload, Refresh } from '@mui/icons-material'
+import { Search, Visibility, FileDownload, Refresh, MailOutline } from '@mui/icons-material'
 import { landingLeadService } from '../../services/landingLead.service'
 import { usePermissions } from '../../hooks/usePermissions'
 import Toast from '../../components/Toast'
 import LeadDetailDialog from './LeadDetailDialog'
+import NotificationSettingsDialog from './NotificationSettingsDialog'
 import {
   LEAD_STATUSES, SUMMARY_CARDS, statusMeta, emiFrequencyLabel, money, tenureLabel, formatDateTime,
   leadQuery, dateRangeError, summaryAfterStatusChange, saveBlob
@@ -35,7 +37,12 @@ const LandingLeadsPage = () => {
   const [loading, setLoading] = useState(false)
   const [pagination, setPagination] = useState({ page: 0, pageSize: 20 })
   const [filters, setFilters] = useState(EMPTY_FILTERS)
-  const [openId, setOpenId] = useState(null)
+  // A notification email links to /landing-leads?lead=<id>: open that lead.
+  // Only a database id is accepted; the server checks access as always.
+  const [searchParams, setSearchParams] = useSearchParams()
+  const linkedLead = searchParams.get('lead')
+  const [openId, setOpenId] = useState(() => (/^[a-f0-9]{24}$/i.test(linkedLead || '') ? linkedLead : null))
+  const [notificationsOpen, setNotificationsOpen] = useState(false)
   const [exporting, setExporting] = useState(false)
   const [toast, setToast] = useState({ open: false, message: '', severity: 'success' })
 
@@ -102,7 +109,10 @@ const LandingLeadsPage = () => {
     setSummary((s) => summaryAfterStatusChange(s, previousStatus, status))
   }, [filters.status])
 
-  const closeDetail = useCallback(() => setOpenId(null), [])
+  const closeDetail = useCallback(() => {
+    setOpenId(null)
+    setSearchParams((p) => { if (!p.has('lead')) return p; const next = new URLSearchParams(p); next.delete('lead'); return next }, { replace: true })
+  }, [setSearchParams])
 
   const exportCsv = async () => {
     setExporting(true)
@@ -182,6 +192,11 @@ const LandingLeadsPage = () => {
         </Box>
         <Stack direction="row" spacing={1}>
           <Button variant="outlined" startIcon={<Refresh />} onClick={refresh}>Refresh</Button>
+          {perms.canEdit && (
+            <Button variant="outlined" startIcon={<MailOutline />} onClick={() => setNotificationsOpen(true)}>
+              Email Notifications
+            </Button>
+          )}
           {perms.canEdit && (
             <Tooltip title="Excludes Aadhaar, PAN, registration numbers and documents">
               <span>
@@ -265,6 +280,7 @@ const LandingLeadsPage = () => {
         }}
       />
 
+      {perms.canEdit && notificationsOpen && <NotificationSettingsDialog open onClose={() => setNotificationsOpen(false)} />}
       {openId && <LeadDetailDialog key={openId} leadId={openId} onClose={closeDetail} onUpdated={onUpdated} notify={notify} />}
 
       <Toast open={toast.open} message={toast.message} severity={toast.severity} onClose={() => setToast((t) => ({ ...t, open: false }))} />

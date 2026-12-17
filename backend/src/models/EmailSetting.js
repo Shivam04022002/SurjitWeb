@@ -79,6 +79,25 @@ const emailSettingSchema = new mongoose.Schema({
         code: { type: String, default: '', maxlength: 60 },
         message: { type: String, default: '', maxlength: 500 }
     },
+    // ── Landing Page Leads notifications ─────────────────────────────────────
+    // Set from the Landing Page Leads page (Landing Page Leads edit), separate
+    // from the loan-application recipients above. Sent through the same
+    // Microsoft 365 configuration. Off until an administrator turns it on.
+    landingLeadRecipients: {
+        type: [{ type: String, trim: true, lowercase: true, maxlength: 254 }],
+        default: [],
+        validate: { validator: (v) => v.length <= 10, message: 'At most 10 landing lead recipients' }
+    },
+    notifyNewLandingLead: { type: Boolean, default: false },
+    // The most recent landing-lead Send Test Email. Kept apart from lastTest,
+    // which belongs to the Email Settings page.
+    landingLeadLastTest: {
+        _id: false,
+        at: { type: Date, default: null },
+        ok: { type: Boolean, default: null },
+        code: { type: String, default: '', maxlength: 60 },
+        message: { type: String, default: '', maxlength: 500 }
+    },
     updatedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'Admin', default: null }
 }, {
     timestamps: true

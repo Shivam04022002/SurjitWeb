@@ -1,6 +1,8 @@
 // Landing Page Leads: labels, colours and the small pure helpers the page
 // uses, kept here so they can be tested without a browser.
 
+import { isValidEmail } from '../integrations/emailSettings.js'
+
 export const LEAD_STATUSES = [
   { value: 'new', label: 'New', color: 'info' },
   { value: 'contacted', label: 'Contacted', color: 'warning' },
@@ -84,4 +86,37 @@ export const saveBlob = (blob, fileName) => {
   a.click()
   a.remove()
   setTimeout(() => URL.revokeObjectURL(url), 60 * 1000)
+}
+
+// ── Email notifications ──────────────────────────────────────────────────────
+// The same rules the server applies (it checks again; this is for the form).
+
+export const MAX_NOTIFICATION_RECIPIENTS = 10
+
+export const normaliseRecipient = (v) => String(v ?? '').trim().toLowerCase()
+
+// One message per recipient row ('' when fine) and one for the whole form.
+export const recipientErrors = (recipients, enabled) => {
+  const seen = new Set()
+  const rows = recipients.map((r) => {
+    const email = normaliseRecipient(r)
+    if (!email) return 'Enter an email address or remove this row'
+    if (!isValidEmail(email)) return 'Enter a valid email address'
+    if (seen.has(email)) return 'This address is already listed'
+    seen.add(email)
+    return ''
+  })
+  let form = ''
+  if (recipients.length > MAX_NOTIFICATION_RECIPIENTS) form = `Add at most ${MAX_NOTIFICATION_RECIPIENTS} recipients`
+  else if (enabled && !recipients.length) form = 'Add at least one recipient before turning notifications on'
+  return { rows, form, valid: !form && rows.every((m) => !m) }
+}
+
+// Whether the form differs from what is saved (addresses compared as saved).
+export const notificationSettingsChanged = (saved, form) => {
+  if (!saved) return true
+  if (!!saved.enabled !== !!form.enabled) return true
+  const a = (saved.recipients || []).map(normaliseRecipient)
+  const b = form.recipients.map(normaliseRecipient)
+  return a.length !== b.length || a.some((v, i) => v !== b[i])
 }

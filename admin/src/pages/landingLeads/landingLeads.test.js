@@ -2,7 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   LEAD_STATUSES, statusMeta, emiFrequencyLabel, SUMMARY_CARDS, money, tenureLabel,
-  leadQuery, dateRangeError, summaryAfterStatusChange, formatBytes
+  leadQuery, dateRangeError, summaryAfterStatusChange, formatBytes,
+  recipientErrors, notificationSettingsChanged, normaliseRecipient, MAX_NOTIFICATION_RECIPIENTS
 } from './landingLeads.js'
 
 test('the five statuses match the server, in workflow order', () => {
@@ -44,4 +45,30 @@ test('a status change moves one lead between summary counts', () => {
   assert.deepEqual(summaryAfterStatusChange(s, 'new', 'converted'), { ...s, new: 1, converted: 1 })
   assert.equal(summaryAfterStatusChange(s, 'new', 'new'), s)
   assert.equal(summaryAfterStatusChange(null, 'new', 'contacted'), null)
+})
+
+// ── Email notifications ──────────────────────────────────────────────────────
+
+test('recipient rows: valid, invalid, empty and repeated addresses', () => {
+  const r = recipientErrors(['ops@surjitfinance.com', 'not-an-email', '', 'OPS@surjitfinance.com ', 'a@b'], false)
+  assert.deepEqual(r.rows, ['', 'Enter a valid email address', 'Enter an email address or remove this row', 'This address is already listed', 'Enter a valid email address'])
+  assert.equal(r.valid, false)
+  assert.equal(recipientErrors(['ops@surjitfinance.com', 'sales@surjitfinance.com'], true).valid, true)
+})
+
+test('turning notifications on needs a recipient; at most ten recipients', () => {
+  assert.match(recipientErrors([], true).form, /at least one recipient/)
+  assert.equal(recipientErrors([], false).valid, true)
+  const eleven = Array.from({ length: MAX_NOTIFICATION_RECIPIENTS + 1 }, (_, i) => `r${i}@x.example`)
+  assert.match(recipientErrors(eleven, false).form, /at most 10/)
+})
+
+test('unsaved changes are detected the way the server will store them', () => {
+  const saved = { enabled: true, recipients: ['ops@surjitfinance.com'] }
+  assert.equal(notificationSettingsChanged(saved, { enabled: true, recipients: [' OPS@SurjitFinance.com'] }), false)
+  assert.equal(notificationSettingsChanged(saved, { enabled: false, recipients: ['ops@surjitfinance.com'] }), true)
+  assert.equal(notificationSettingsChanged(saved, { enabled: true, recipients: ['ops@surjitfinance.com', 'b@x.example'] }), true)
+  assert.equal(notificationSettingsChanged(saved, { enabled: true, recipients: ['other@surjitfinance.com'] }), true)
+  assert.equal(notificationSettingsChanged(null, { enabled: false, recipients: [] }), true)
+  assert.equal(normaliseRecipient('  A@B.Example '), 'a@b.example')
 })

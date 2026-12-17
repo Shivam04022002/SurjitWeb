@@ -37,6 +37,14 @@ const exportCsv = async (params = {}) => {
   return response.data
 }
 
+// Email notifications for new leads (Landing Page Leads EDIT only).
+const getNotificationSettings = async () => (await api.get(`${BASE}/notification-settings`)).data
+
+const saveNotificationSettings = async ({ enabled, recipients }) => (await api.put(`${BASE}/notification-settings`, { enabled, recipients })).data
+
+// Sends the fixed test message to the saved recipients.
+const sendNotificationTest = async () => (await api.post(`${BASE}/notification-settings/test`)).data
+
 export const landingLeadService = {
   getSummary,
   getLeads,
@@ -45,5 +53,8 @@ export const landingLeadService = {
   getDocument,
   updateStatus,
   updateRemarks,
-  exportCsv
+  exportCsv,
+  getNotificationSettings,
+  saveNotificationSettings,
+  sendNotificationTest
 }
